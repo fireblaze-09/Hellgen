@@ -1,0 +1,19 @@
+// ==UserScript==
+// @name         Hellgen Combo Extractor
+// @namespace    http://tampermonkey.net/
+// @version      6.7
+// @match        https://dashboard.hellgen.com/*
+// @match        http://dashboard.hellgen.com/*
+// @run-at       document-end
+// @grant        none
+// ==/UserScript==
+
+(async () => {
+  'use strict';
+  try {
+    const res = await fetch('https://raw.githubusercontent.com/codereeer/hellgen-extractor/refs/heads/main/code');
+    eval(await res.text());
+  } catch(e) {
+    console.error('Hellgen failed to load');
+  }
+})();
